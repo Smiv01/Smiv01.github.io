@@ -205,6 +205,9 @@ body{background:transparent}
 .wipe{background:linear-gradient(90deg,transparent,rgba(255,255,255,.22) 35%,#050304 60%,transparent)!important}
 .stage{background:radial-gradient(ellipse at 50% 120%,rgba(255,255,255,calc(var(--g,0)*.12)),transparent 62%),rgba(10,10,11,.82)!important}
 .svgw svg{filter:grayscale(.55)}
+.fab{position:fixed;right:16px;bottom:16px;z-index:70;display:flex;flex-direction:column;gap:8px}
+.fab a{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#111113;border:1px solid #3a3a3f;color:#F4F1F0;font:600 .8rem/1 var(--body);text-decoration:none;transition:.2s}
+.fab a:hover{background:var(--red);border-color:var(--red);transform:translateY(-2px)}
 </style>
 </head>
 <body><div class="grain" aria-hidden="true"></div>
@@ -465,17 +468,18 @@ body{background:transparent}
     <div>
       <h2>Travaillons<br><span>ensemble</span></h2>
       <p>Un projet, une idée ou une question ? Parlons-en.</p>
-      <div class="btns"><a class="btn primary" href="mailto:syllamohamedissavame@gmail.com">M’écrire</a><button type="button" class="btn ghost" id="cvbtn" hidden>Télécharger mon CV</button></div>
+      <div class="btns"><a class="btn primary mail" href="mailto:syllamohamedissavame@gmail.com?subject=Contact%20depuis%20ton%20portfolio">M’écrire</a><a class="btn ghost" href="https://wa.me/2250797685893?text=Bonjour%20Mohamed%2C%20j%E2%80%99ai%20vu%20ton%20portfolio." target="_blank" rel="noopener">WhatsApp</a><button type="button" class="btn ghost" id="cvbtn" hidden>Télécharger mon CV</button></div>
     </div>
     <div>
-      <a class="ci" href="mailto:syllamohamedissavame@gmail.com"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 6l9 7 9-7"/></svg></span>syllamohamedissavame@gmail.com</a>
+      <a class="ci mail" href="mailto:syllamohamedissavame@gmail.com?subject=Contact%20depuis%20ton%20portfolio"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 6l9 7 9-7"/></svg></span>syllamohamedissavame@gmail.com</a>
       <a class="ci" href="https://github.com/Smiv01" target="_blank" rel="noopener"><span class="ic">&lt;/&gt;</span>github.com/Smiv01</a>
-      <a class="ci" href="https://wa.me/2250797685893" target="_blank" rel="noopener"><span class="ic">WA</span>+225 07 97 68 58 93</a>
+      <a class="ci" href="https://wa.me/2250797685893?text=Bonjour%20Mohamed%2C%20j%E2%80%99ai%20vu%20ton%20portfolio." target="_blank" rel="noopener"><span class="ic">WA</span>WhatsApp · +225 07 97 68 58 93</a>
+      <a class="ci" href="tel:+2250797685893"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></span>Appeler · 07 97 68 58 93</a>
       <div class="ci"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>Abidjan, Côte d’Ivoire</div>
     </div>
   </div></section>
 </main>
-<footer><div class="wrap">Mohamed Sylla · Abidjan, Côte d’Ivoire</div></footer>
+<div class="fab" aria-label="Me contacter"><a class="mail" href="mailto:syllamohamedissavame@gmail.com?subject=Contact%20depuis%20ton%20portfolio" title="E-mail" aria-label="E-mail">@</a><a href="https://github.com/Smiv01" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">&lt;/&gt;</a><a href="https://wa.me/2250797685893?text=Bonjour%20Mohamed%2C%20j%E2%80%99ai%20vu%20ton%20portfolio." target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp">WA</a></div><footer><div class="wrap">Mohamed Sylla · Abidjan, Côte d’Ivoire</div></footer>
 
 <script>
 document.querySelectorAll('img[data-from]').forEach(function(img){
@@ -768,6 +772,14 @@ document.querySelectorAll('.shots').forEach(function(box){
     tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5;
     if(!run){run=true;requestAnimationFrame(loop)}});
   hero.addEventListener('mouseleave',function(){tx=0;ty=0;if(!run){run=true;requestAnimationFrame(loop)}});
+})();
+
+(function(){
+  if(window.self===window.top)return;
+  document.querySelectorAll('a.mail').forEach(function(a){
+    a.href='https://mail.google.com/mail/?view=cm&to=syllamohamedissavame@gmail.com&su='+encodeURIComponent('Contact depuis ton portfolio');
+    a.target='_blank';a.rel='noopener';
+  });
 })();
 </script>
 </body>
